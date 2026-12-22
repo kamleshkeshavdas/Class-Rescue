@@ -1,0 +1,31 @@
+{
+  "name": "classrescue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-powered timetable recovery and decision-support application for college timetable coordinators.",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c indigo,emerald \"node server/index.js\" \"vite\"",
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "lucide-react": "^0.475.0",
+    "mongoose": "^8.12.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.14",
+    "vite": "^6.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
