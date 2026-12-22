@@ -335,7 +335,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen bg-[#EEF2F6] text-slate-900">
       <TopNav
         mode={mode}
         onModeChange={handleModeChange}

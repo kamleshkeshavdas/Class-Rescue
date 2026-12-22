@@ -47,13 +47,13 @@ export function DisruptionPanel({
   const showClarification = parsedResult && !parsedResult.ok && parsedResult.requiresClarification;
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-[17px] font-semibold tracking-tight text-slate-900">
+          <h2 className="text-[17px] font-bold tracking-tight text-[#0F2544]">
             What went wrong today?
           </h2>
-          <p className="mt-0.5 text-[12px] text-slate-500">
+          <p className="mt-0.5 text-[12px] font-medium text-slate-600">
             Describe a teacher absence, room issue or lab disruption.
           </p>
         </div>
@@ -61,7 +61,7 @@ export function DisruptionPanel({
           <button
             type="button"
             onClick={onClearProposal}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg border border-transparent p-1.5 text-slate-500 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             title="Clear current analysis"
           >
             <X className="h-4 w-4" />
@@ -90,14 +90,14 @@ export function DisruptionPanel({
             rows={2}
             placeholder="Patil sir is on leave after 11..."
             aria-label="Describe the timetable disruption"
-            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+            className="w-full resize-none rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-[13px] font-medium text-slate-900 placeholder:text-slate-500 focus:border-[#0F2544] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
           />
         </div>
 
         <button
           type="submit"
           disabled={analyzing || !inputText.trim()}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F2544] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#17345E] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {analyzing ? (
             <>

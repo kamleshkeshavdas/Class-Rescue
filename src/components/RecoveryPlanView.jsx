@@ -158,42 +158,42 @@ export function RecoveryPlanView({
                 key={plan.id}
                 type="button"
                 onClick={() => onSelectPlan(plan.id)}
-                className={`w-full rounded-xl border p-3 text-left transition ${
+                className={`w-full rounded-xl border p-3.5 text-left transition ${
                   isSelected
-                    ? 'border-indigo-500 bg-indigo-50/50 ring-1 ring-indigo-500'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    ? 'border-[#0F2544] bg-slate-50 ring-2 ring-[#0F2544]/20 shadow-sm'
+                    : 'border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50/60'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                           plan.hasUnresolved
-                            ? 'bg-red-100 text-red-700'
+                            ? 'bg-red-600 text-white'
                             : plan.requiresTimeShiftApproval
-                            ? 'bg-amber-100 text-amber-800'
+                            ? 'bg-amber-500 text-slate-950'
                             : plan.rank === 1
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-100 text-slate-700'
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-slate-200 text-slate-800'
                         }`}
                       >
                         {plan.badge}
                       </span>
                       {plan.requiresTimeShiftApproval && (
-                        <span className="text-[10px] font-medium text-amber-700">
+                        <span className="text-[10px] font-semibold text-amber-800">
                           Approval required
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-[13px] font-semibold text-slate-900">{plan.label}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">{plan.summary}</p>
+                    <p className="mt-1.5 text-[13.5px] font-bold text-[#0F2544]">{plan.label}</p>
+                    <p className="mt-0.5 text-[11.5px] font-medium text-slate-600">{plan.summary}</p>
                   </div>
                   <div
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-slate-300 bg-white'
+                        ? 'border-[#0F2544] bg-[#0F2544] text-white'
+                        : 'border-slate-400 bg-white'
                     }`}
                   >
                     {isSelected && <Check className="h-3 w-3" />}
@@ -369,7 +369,7 @@ export function RecoveryPlanView({
         type="button"
         onClick={onApply}
         disabled={applying}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-[13px] font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F2544] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#17345E] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {applying ? (
           <Loader2 className="h-4 w-4 animate-spin" />

@@ -26,24 +26,24 @@ function getVisualState(lecture, affectedIds, proposedMap) {
 
 const STATE_STYLES = {
   normal: {
-    card: 'border-slate-200 bg-white hover:border-slate-300',
+    card: 'border-slate-300 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#0F2544]/50',
     badge: null,
   },
   affected: {
-    card: 'border-amber-300 bg-amber-50/70 ring-1 ring-amber-200',
-    badge: { label: 'Affected', className: 'bg-amber-100 text-amber-800', icon: AlertTriangle },
+    card: 'border-amber-500 bg-amber-50 ring-1 ring-amber-400 shadow-sm',
+    badge: { label: 'Affected', className: 'bg-amber-200 text-amber-950', icon: AlertTriangle },
   },
   proposed: {
-    card: 'border-indigo-300 bg-indigo-50/60 ring-1 ring-indigo-200 border-dashed',
-    badge: { label: 'Proposed change', className: 'bg-indigo-100 text-indigo-800', icon: ArrowRight },
+    card: 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-300 border-dashed shadow-sm',
+    badge: { label: 'Proposed change', className: 'bg-indigo-600 text-white', icon: ArrowRight },
   },
   recovered: {
-    card: 'border-emerald-300 bg-emerald-50/60 ring-1 ring-emerald-200',
-    badge: { label: 'Recovered', className: 'bg-emerald-100 text-emerald-800', icon: CheckCircle2 },
+    card: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-400 shadow-sm',
+    badge: { label: 'Recovered', className: 'bg-emerald-600 text-white', icon: CheckCircle2 },
   },
   unresolved: {
-    card: 'border-red-300 bg-red-50/70 ring-1 ring-red-200',
-    badge: { label: 'Unresolved', className: 'bg-red-100 text-red-800', icon: XCircle },
+    card: 'border-red-500 bg-red-50 ring-1 ring-red-400 shadow-sm',
+    badge: { label: 'Unresolved', className: 'bg-red-600 text-white', icon: XCircle },
   },
 };
 
@@ -157,31 +157,31 @@ export function TimetableGrid({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_2px_6px_rgba(15,23,42,0.06)]">
       {/* Desktop & tablet grid */}
       <div className="hidden sm:block">
-        <div className="grid grid-cols-[118px_1fr_1fr] border-b border-slate-200 bg-slate-50/80">
-          <div className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        <div className="grid grid-cols-[118px_1fr_1fr] border-b border-slate-300 bg-[#0F2544] text-white">
+          <div className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-200">
             Time
           </div>
           {CLASSES.map((cls) => (
             <div
               key={cls}
-              className="border-l border-slate-200/80 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-700"
+              className="border-l border-white/20 px-4 py-3 text-[12px] font-bold uppercase tracking-wider text-white"
             >
               {cls}
             </div>
           ))}
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-slate-300">
           {ACADEMIC_PERIODS.map((period) => (
             <div key={period.id} className="grid grid-cols-[118px_1fr_1fr]">
-              <div className="flex flex-col justify-center px-4 py-4">
-                <span className="text-[13px] font-semibold text-slate-900">
+              <div className="flex flex-col justify-center bg-slate-50 px-4 py-4">
+                <span className="text-[14px] font-bold text-[#0F2544]">
                   {period.shortLabel}
                 </span>
-                <span className="mt-0.5 text-[10px] leading-tight text-slate-500">
+                <span className="mt-0.5 text-[11px] font-medium leading-tight text-slate-600">
                   {period.label.replace(' – ', '\n')}
                 </span>
               </div>
@@ -193,7 +193,7 @@ export function TimetableGrid({
                 return (
                   <div
                     key={`${period.id}-${cls}`}
-                    className="min-h-[118px] border-l border-slate-100 p-2.5"
+                    className="min-h-[122px] border-l border-slate-300 p-3"
                   >
                     {slotLectures.length > 0 ? (
                       <div className="flex h-full flex-col gap-2">
@@ -208,8 +208,8 @@ export function TimetableGrid({
                         ))}
                       </div>
                     ) : (
-                      <div className="flex h-full min-h-[96px] items-center justify-center rounded-xl border border-dashed border-slate-200/80 bg-slate-50/40">
-                        <span className="text-[11px] font-medium text-slate-400">Free period</span>
+                      <div className="flex h-full min-h-[98px] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/80">
+                        <span className="text-[11px] font-semibold text-slate-500">Free period</span>
                       </div>
                     )}
                   </div>
@@ -221,7 +221,7 @@ export function TimetableGrid({
       </div>
 
       {/* Mobile stacked grouped cards */}
-      <div className="divide-y divide-slate-100 sm:hidden">
+      <div className="divide-y divide-slate-300 sm:hidden">
         {ACADEMIC_PERIODS.map((period) => {
           const periodLectures = displayLectures.filter((l) => l.startMin === period.startMin);
           return (
